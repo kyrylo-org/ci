@@ -1,7 +1,7 @@
 {
   "name": "bun-app",
   "private": true,
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "lint": "bun -e \"require('fixture-math')\" && node --check index.js",
     "build": "mkdir -p dist && bun index.js > dist/result.txt",
