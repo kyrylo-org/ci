@@ -85,7 +85,7 @@ Command defaults use Bun regardless of package manager. For npm, set `package-ma
 | Input | Type | Default | Purpose |
 |---|---|---|---|
 | `test-command` | string | `bun run test` | Run once per matrix entry. |
-| `matrix` | string | `{"include":[{}]}` | JSON matrix. Keys `os`, `node-version` and `bun-version` override the corresponding runner and version inputs. Defaults to one run. |
+| `matrix` | string | `{"run":["default"]}` | JSON matrix. Keys `os`, `node-version` and `bun-version` override the corresponding runner and version inputs. Defaults to one run. |
 
 ## Maintenance and releases
 

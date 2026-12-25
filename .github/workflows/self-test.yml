@@ -42,6 +42,12 @@ jobs:
       working-directory: fixtures/bun-app
       verify-command: grep -qx 5 dist/result.txt
 
+  test-bun-default:
+    uses: ./.github/workflows/test.yml
+    with:
+      package-manager: bun
+      working-directory: fixtures/bun-app
+
   test-bun:
     uses: ./.github/workflows/test.yml
     with:

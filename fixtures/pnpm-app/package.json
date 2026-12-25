@@ -8,6 +8,7 @@
     "test": "node index.js"
   },
   "dependencies": {
-    "fixture-math": "file:../math"
+    "fixture-math": "file:../math",
+    "is-number": "7.0.0"
   }
 }

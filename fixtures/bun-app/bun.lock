@@ -6,10 +6,13 @@
       "name": "bun-app",
       "dependencies": {
         "fixture-math": "file:../math",
+        "is-number": "7.0.0",
       },
     },
   },
   "packages": {
     "fixture-math": ["fixture-math@file:../math", {}],
+
+    "is-number": ["is-number@7.0.0", "", {}, "sha512-41Cifkg6e8TylSpdtTpeLVMqvSBEVzTttHvERD741+pnZ8ANv0004MRL43QKPDlK9cGvNp6NZWZUBlbGXYxxng=="],
   }
 }

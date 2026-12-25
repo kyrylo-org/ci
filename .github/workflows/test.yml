@@ -38,7 +38,7 @@ on:
           JSON matrix for parallel test runs, e.g. '{"bun-version":["1.3.14","1.4.5"]}'.
           Supported keys: bun-version, node-version, os. The default runs once.
         type: string
-        default: '{"include":[{}]}'
+        default: '{"run":["default"]}'
 
 permissions:
   contents: read
