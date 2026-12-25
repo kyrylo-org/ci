@@ -1,0 +1,13 @@
+{
+  "name": "npm-app",
+  "private": true,
+  "packageManager": "npm@11.21.2",
+  "scripts": {
+    "lint": "node -e \"require('fixture-math')\" && node --check index.js",
+    "build": "mkdir -p dist && node index.js > dist/result.txt",
+    "test": "node index.js"
+  },
+  "dependencies": {
+    "fixture-math": "file:../math"
+  }
+}

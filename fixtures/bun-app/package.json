@@ -1,0 +1,13 @@
+{
+  "name": "bun-app",
+  "private": true,
+  "packageManager": "bun@1.4.4",
+  "scripts": {
+    "lint": "bun -e \"require('fixture-math')\" && node --check index.js",
+    "build": "mkdir -p dist && bun index.js > dist/result.txt",
+    "test": "bun index.js"
+  },
+  "dependencies": {
+    "fixture-math": "file:../math"
+  }
+}

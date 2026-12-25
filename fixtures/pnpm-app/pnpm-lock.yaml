@@ -1,0 +1,22 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      fixture-math:
+        specifier: file:../math
+        version: file:../math
+
+packages:
+
+  fixture-math@file:../math:
+    resolution: {directory: ../math, type: directory}
+
+snapshots:
+
+  fixture-math@file:../math: {}
