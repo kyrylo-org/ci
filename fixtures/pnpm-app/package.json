@@ -1,7 +1,7 @@
 {
   "name": "pnpm-app",
   "private": true,
-  "packageManager": "pnpm@10.34.10",
+  "packageManager": "pnpm@12.30.1",
   "scripts": {
     "lint": "node -e \"require('fixture-math')\" && node --check index.js",
     "build": "mkdir -p dist && node index.js > dist/result.txt",
