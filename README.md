@@ -1,6 +1,6 @@
 # kyrylo-org/ci
 
-Import lint, build and test as independent GitHub Actions jobs. This library is public so public repositories can call it. Each job checks out the caller, installs dependencies and runs commands with read-only contents access. No secrets are required.
+Import lint, build and test as independent GitHub Actions jobs for Bun projects. This library is public so public repositories can call it. Each job checks out the caller, sets up Bun, runs `bun install --frozen-lockfile` and runs commands with read-only contents access. No secrets are required.
 
 ## Consumer workflow
 
@@ -48,19 +48,16 @@ List every required job in `needs`. After the first PR run, require only **CI ga
 
 ## Inputs shared by lint, build and test
 
-All inputs are optional. Each workflow accepts the seven inputs below plus its own table. Empty command strings skip individual steps. Commands run as trusted Bash code via `bash -c "$CMD"`. Keep untrusted event data out of commands.
+All inputs are optional. Each workflow accepts the six inputs below plus its own table. Empty command strings skip individual steps. Commands run as trusted Bash code via `bash -c "$CMD"`. Keep untrusted event data out of commands.
 
 | Input | Type | Default | Behavior |
 |---|---|---|---|
-| `package-manager` | string | `bun` | Runs `bun install --frozen-lockfile`, `npm ci` or `pnpm install --frozen-lockfile`. For pnpm, set `packageManager` in package.json. |
-| `bun-version` | string | empty | Uses package.json's `packageManager` or `engines.bun` unless specified. |
-| `node-version` | string | empty | Uses `lts/*` for npm and pnpm. Bun skips Node setup unless specified. |
-| `working-directory` | string | `.` | Directory containing package.json and lockfile, relative to checkout. |
+| `bun-version` | string | empty | Exact Bun version. Uses package.json's `packageManager` or `engines.bun` unless specified. |
+| `node-version` | string | empty | Sets up Node.js for Node-based tools, such as the Raycast CLI. Empty skips Node setup. Node's package-manager cache is disabled. |
+| `working-directory` | string | `.` | Directory containing package.json and bun.lock, relative to checkout. |
 | `runs-on` | string | `ubuntu-latest` | Runner label with Bash available. |
 | `timeout-minutes` | number | `15` | Time limit per job. |
-| `cache` | boolean | `true` | Cache `~/.bun/install/cache` by OS and bun.lock hash, or use setup-node's npm/pnpm package cache. |
-
-Command defaults use Bun regardless of package manager. For npm, set `package-manager: npm` and use `lint-command: npm run lint`, `build-command: npm run build` and `test-command: npm test` in their respective jobs. Substitute pnpm for npm when using pnpm.
+| `cache` | boolean | `true` | Cache `~/.bun/install/cache` by OS and bun.lock hash. |
 
 ### lint.yml
 
@@ -85,10 +82,10 @@ Command defaults use Bun regardless of package manager. For npm, set `package-ma
 | Input | Type | Default | Purpose |
 |---|---|---|---|
 | `test-command` | string | `bun run test` | Run once per matrix entry. |
-| `matrix` | string | `{"run":["default"]}` | JSON matrix. Keys `os`, `node-version` and `bun-version` override the corresponding runner and version inputs. Defaults to one run. |
+| `matrix` | string | `{"run":["default"]}` | JSON matrix. Keys `os`, `node-version` and `bun-version` override the corresponding runner and version inputs. A `node-version` key also enables Node setup. Defaults to one run. |
 
 ## Maintenance and releases
 
-Keep setup steps aligned across workflows. A relative action path resolves in the caller checkout, and actionlint 1.7.12 rejects the self-repository action syntax. Self-test calls all three workflows locally for each manager. Regenerate the Bun fixture lockfile with the oldest matrix version.
+Keep setup steps aligned across workflows. A relative action path resolves in the caller checkout, and actionlint 1.7.12 rejects the self-repository action syntax. Self-test calls all three workflows locally against the Bun fixture. Regenerate the Bun fixture lockfile with the oldest matrix version.
 
 After self-test passes on main, tag the tested commit with an immutable semantic version such as `v1.0.0` and publish the tag. Create or move the matching major tag (`v1`) to that same commit and publish the updated major tag. Record the full commit SHA in release notes for consumers. For breaking changes, start a new major tag.

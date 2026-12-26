@@ -1,5 +1,0 @@
-const { add } = require('fixture-math')
-const isNumber = require('is-number')
-const result = add(2, 3)
-if (!isNumber(result) || result !== 5) throw new Error('Expected 5')
-console.log(result)

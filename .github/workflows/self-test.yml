@@ -27,80 +27,25 @@ jobs:
           version: "1.33.1"
           min-severity: medium
 
-
   lint-bun:
     uses: ./.github/workflows/lint.yml
     with:
-      package-manager: bun
       working-directory: fixtures/bun-app
       node-version: "24"
 
   build-bun:
     uses: ./.github/workflows/build.yml
     with:
-      package-manager: bun
       working-directory: fixtures/bun-app
       verify-command: grep -qx 5 dist/result.txt
 
   test-bun-default:
     uses: ./.github/workflows/test.yml
     with:
-      package-manager: bun
       working-directory: fixtures/bun-app
 
   test-bun:
     uses: ./.github/workflows/test.yml
     with:
-      package-manager: bun
       working-directory: fixtures/bun-app
       matrix: '{"bun-version":["1.3.14","1.4.4"]}'
-
-  lint-npm:
-    uses: ./.github/workflows/lint.yml
-    with:
-      package-manager: npm
-      working-directory: fixtures/npm-app
-      node-version: "24"
-      lint-command: npm run lint
-
-  build-npm:
-    uses: ./.github/workflows/build.yml
-    with:
-      package-manager: npm
-      working-directory: fixtures/npm-app
-      node-version: "24"
-      build-command: npm run build
-      verify-command: grep -qx 5 dist/result.txt
-
-  test-npm:
-    uses: ./.github/workflows/test.yml
-    with:
-      package-manager: npm
-      working-directory: fixtures/npm-app
-      node-version: "24"
-      test-command: npm run test
-
-  lint-pnpm:
-    uses: ./.github/workflows/lint.yml
-    with:
-      package-manager: pnpm
-      working-directory: fixtures/pnpm-app
-      node-version: "24"
-      lint-command: pnpm run lint
-
-  build-pnpm:
-    uses: ./.github/workflows/build.yml
-    with:
-      package-manager: pnpm
-      working-directory: fixtures/pnpm-app
-      node-version: "24"
-      build-command: pnpm run build
-      verify-command: grep -qx 5 dist/result.txt
-
-  test-pnpm:
-    uses: ./.github/workflows/test.yml
-    with:
-      package-manager: pnpm
-      working-directory: fixtures/pnpm-app
-      node-version: "24"
-      test-command: pnpm run test
